@@ -4,7 +4,6 @@ import com.thiscompany.membership_details.config.KeycloakProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.client.registration.ClientRegistration;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
-import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.stereotype.Component;
 
@@ -13,18 +12,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CustomClientRegistrationRepository implements ClientRegistrationRepository {
 
-	private final KeycloakProperties keycloakProperties;
+	private final KeycloakProperties properties;
 
 	@Override
 	public ClientRegistration findByRegistrationId(String registrationId) {
-		return ClientRegistration.withRegistrationId(keycloakProperties.getClientSecret())
-				   .clientId(keycloakProperties.getClientId())
-				   .clientSecret(keycloakProperties.getClientSecret())
-				   .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_POST)
-				   .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
-				   .scope(keycloakProperties.getClientScope())
-				   .authorizationUri(keycloakProperties.getRealmAuthUri())
-				   .tokenUri(keycloakProperties.getRealmTokenUri())
+		return ClientRegistration.withRegistrationId(properties.getId())
+				   .clientId(properties.getClientId())
+				   .clientSecret(properties.getClientSecret())
+				   .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+				   .tokenUri(properties.getRealmTokenUri())
 				   .build();
 	}
 }

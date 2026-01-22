@@ -26,9 +26,9 @@ class UtilsTest {
 			.thenReturn(value);
 
 		try(MockedStatic<RequestContextHolder> mockedStatic = Mockito.mockStatic(RequestContextHolder.class)) {
-			mockedStatic.when(RequestContextHolder::currentRequestAttributes).thenReturn(requestAttributes);
+			mockedStatic.when(RequestContextHolder::getRequestAttributes).thenReturn(requestAttributes);
 
-		Object result = RequestContextHolder.currentRequestAttributes().getAttribute(Utils.Const.TOKEN_HEADER, RequestAttributes.SCOPE_REQUEST);
+			Object result = Utils.getTokenFromCurrentRequest();
 
 			assertDoesNotThrow(TokenNotSpecifiedException::new);
 			assertEquals(value, result);
@@ -47,10 +47,9 @@ class UtilsTest {
 			.thenReturn(null);
 
 		try(MockedStatic<RequestContextHolder> mockedStatic = Mockito.mockStatic(RequestContextHolder.class)) {
-			mockedStatic.when(RequestContextHolder::currentRequestAttributes).thenThrow(TokenNotSpecifiedException.class);
+			mockedStatic.when(RequestContextHolder::getRequestAttributes).thenThrow(TokenNotSpecifiedException.class);
 
-			assertThrows(TokenNotSpecifiedException.class, () -> RequestContextHolder.currentRequestAttributes()
-																	 .getAttribute(Utils.Const.TOKEN_HEADER, RequestAttributes.SCOPE_REQUEST));
+			assertThrows(TokenNotSpecifiedException.class, () -> Utils.getTokenFromCurrentRequest());
 		}
 	}
 }

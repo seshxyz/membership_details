@@ -8,7 +8,6 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.client.RestClient;
 
 @Service
@@ -18,7 +17,6 @@ public class AuthenticationService {
 	private final RestClient restClient;
 	private final KeycloakProperties keycloakProperties;
 
-	@GetMapping("/auth")
 	public AuthenticationResponse getAccessToken() {
 		MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
 		body.add("grant_type", keycloakProperties.getGrantType());

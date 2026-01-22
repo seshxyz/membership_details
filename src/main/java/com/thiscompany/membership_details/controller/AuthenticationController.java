@@ -18,8 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/")
 @RequiredArgsConstructor
-@Tag(name = "Операция аутентификации", description = "Эндпоинт позволяет аутентифицироваться (без ввода паролей) " +
-														 "и получить токен доступа, выдаваемый провайдером (keycloak) по Ouath2 Grant Credentials flow")
+@Tag(
+	name = "Операция аутентификации",
+	description = "Эндпоинт позволяет аутентифицироваться (без ввода паролей) и получить токен доступа, выдаваемый провайдером (keycloak) по Ouath2 Grant Credentials flow"
+)
 public class AuthenticationController {
 
 	private final AuthenticationService authenticationService;
@@ -38,8 +40,8 @@ public class AuthenticationController {
 			content = @Content(schema = @Schema(implementation = ProblemDetail.class))
 		),
 		@ApiResponse(
-				responseCode = "403", description = "Доступ запрещён",
-				content = @Content(schema = @Schema(implementation = ProblemDetail.class))
+			responseCode = "403", description = "Доступ запрещён",
+			content = @Content(schema = @Schema(implementation = ProblemDetail.class))
 		)})
 	@GetMapping("/auth")
 	public ResponseEntity<AuthenticationResponse> getAccessToken() {

@@ -21,8 +21,6 @@ public class KeycloakProperties {
 	private String grantType = "client_credentials";
 	private String clientId = "keycloak-auth-client";
 	private String clientSecret;
-	private String clientScope = "app_client";
-	private String realmAuthUri = "/realms/app_realm/protocol/openid-connect/auth";
 	private String realmTokenUri = "/realms/app_realm/protocol/openid-connect/token";
 
 	public String getHostPath(){
@@ -43,8 +41,6 @@ public class KeycloakProperties {
 				   ", clientGrantType='" + grantType + '\'' +
 				   ", clientId='" + clientId + '\'' +
 				   ", clientSecret='" + clientSecret + '\'' +
-				   ", clientScope='" + clientScope + '\'' +
-				   ", realmAuthUri='" + realmAuthUri + '\'' +
 				   ", realmTokenUri='" + realmTokenUri + '\'' +
 				   '}';
 	}

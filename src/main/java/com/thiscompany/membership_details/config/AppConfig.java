@@ -28,7 +28,6 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class AppConfig {
 
-    private final ApplicationContext applicationContext;
     private final KeycloakProperties keycloakProperties;
 
     @Bean
@@ -36,16 +35,6 @@ public class AppConfig {
         return new ObjectMapper()
                     .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                     .registerModule(new ParameterNamesModule());
-    }
-
-    @Bean
-    public FilterRegistrationBean<ServiceTokenPreFilter> serviceTokenFilterRegisteredBean() {
-        ServiceTokenPreFilter filter = applicationContext.getBean(ServiceTokenPreFilter.class);
-        FilterRegistrationBean<ServiceTokenPreFilter> registration = new FilterRegistrationBean<>();
-        registration.setFilter(filter);
-        registration.addUrlPatterns("/api/v1/check-user-membership");
-        registration.setOrder(1);
-        return registration;
     }
 
     @Bean
