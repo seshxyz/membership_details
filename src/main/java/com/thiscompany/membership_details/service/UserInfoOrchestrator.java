@@ -16,12 +16,12 @@ public class UserInfoOrchestrator {
     private final GroupMembershipChecker membershipChecker;
 
     public MembershipInfoResponse assembleMemberDetails(MembershipInfoRequest request) {
-        UserDetailsDTO userFullname = userService.getUserDetails(request.userId());
+        UserDetailsDTO user = userService.getUserDetails(request.userId());
         boolean isMember = membershipChecker.checkUserMembership(request.userId(), request.groupId());
         return new MembershipInfoResponse(
-             userFullname.firstName(),
-             userFullname.lastName(),
-             userFullname.nickname(),
+             user.firstName(),
+             user.lastName(),
+             user.nickname(),
              isMember
         );
     }

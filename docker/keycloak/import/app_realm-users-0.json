@@ -17,5 +17,31 @@
     },
     "notBefore" : 0,
     "groups" : [ ]
+  }, {
+    "id" : "6915242d-a6d9-4bc3-bc4e-c79476f7e12e",
+    "username" : "user1",
+    "firstName" : "Me",
+    "lastName" : "Bungo",
+    "email" : "email@email.com",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "ru" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769181338587,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "137ae8ff-0616-4d11-b96a-607a6d17c2e8",
+      "type" : "password",
+      "userLabel" : "password",
+      "createdDate" : 1769181347746,
+      "secretData" : "{\"value\":\"N4yG6NG52/E7wvbkxm5wrURw2lddBipVZkv4WLnB4Ik=\",\"salt\":\"fkZhwPcCCAt6U+UHrpt+2Q==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-app_realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
   } ]
 }

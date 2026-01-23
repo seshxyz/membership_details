@@ -29,15 +29,14 @@ public class ServiceTokenFilterTest {
 	private ServiceTokenPreFilter serviceTokenPreFilter;
 
 	private final static String AUTH_URI = "/auth";
+	private final static String URI = "/api/v1/check-user-membership";
 
 	@Test
 	void testServiceTokenFilter_TokenIsActuallyPresent_ContinueRequest() throws ServletException, IOException {
 		MockHttpServletRequest request = new MockHttpServletRequest();
 		MockHttpServletResponse response = new MockHttpServletResponse();
 		FilterChain filterChain = mock(FilterChain.class);
-
 		Helper.mockServiceToken();
-
 		request.addHeader(Utils.Const.TOKEN_HEADER, "token token");
 
 		assertDoesNotThrow(() -> serviceTokenPreFilter.doFilter(request, response, filterChain));
@@ -47,11 +46,11 @@ public class ServiceTokenFilterTest {
 
 
 	@Test
-	void testServiceTokenFilter_IfTokenIsNull_StopRequest_And_ThrowException() throws ServletException, IOException {
+	void testServiceTokenFilter_IfTokenIsNull_ThrowException() throws ServletException, IOException {
 		FilterChain filterChain = mock(FilterChain.class);
 		MockHttpServletRequest request = new MockHttpServletRequest();
 		MockHttpServletResponse response = new MockHttpServletResponse();
-
+		request.setRequestURI(URI);
 		serviceTokenPreFilter.doFilter(request, response, filterChain);
 
 		verify(exceptionHandlerExceptionResolver)
@@ -63,7 +62,7 @@ public class ServiceTokenFilterTest {
 		FilterChain filterChain = mock(FilterChain.class);
 		MockHttpServletRequest request = new MockHttpServletRequest();
 		MockHttpServletResponse response = new MockHttpServletResponse();
-
+		request.setRequestURI(URI);
 		request.addHeader(Utils.Const.TOKEN_HEADER, "");
 		serviceTokenPreFilter.doFilter(request, response, filterChain);
 
@@ -76,9 +75,7 @@ public class ServiceTokenFilterTest {
 		FilterChain filterChain = mock(FilterChain.class);
 		MockHttpServletRequest request = new MockHttpServletRequest();
 		MockHttpServletResponse response = new MockHttpServletResponse();
-
 		request.setRequestURI(AUTH_URI);
-
 		serviceTokenPreFilter.doFilter(request, response, filterChain);
 
 		verify(filterChain).doFilter(request, response);

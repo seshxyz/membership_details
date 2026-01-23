@@ -2,6 +2,7 @@ version: "2.39.3"
 
 services:
   application:
+    container_name: Application
     build:
      context: ../
      dockerfile: docker/Dockerfile
@@ -9,7 +10,6 @@ services:
        APP_NAME: ${APP_NAME}
        APP_VERSION: ${APP_VERSION}
        APP_PORT: ${APP_PORT}
-    container_name: Application
     restart: unless-stopped
     entrypoint: sh -c "until nc -z keycloak 8100; do echo 'Waiting for Keycloak...'; sleep 2; done && exec java -jar /app/$APP_NAME-$APP_VERSION.jar"
     env_file:
@@ -67,8 +67,8 @@ services:
       KC_HTTP_MANAGEMENT_PORT: ${KC_MANAGEMENT_PORT}
       KC_HTTP_MANAGEMENT_SCHEME: http
       KC_HEALTH_ENABLED: true
-      KC_HOSTNAME: ${KC_HOST}
-      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT: false
       KC_CACHE: local
       KC_FEATURES: scripts:v1
     volumes:

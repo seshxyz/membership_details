@@ -9,39 +9,19 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "keycloak")
 public class KeycloakProperties {
 
-	private String id = "keycloak";
-	private String host = "localhost";
-	private String port = "8100";
-	private String adminUsername = "admin";
-	private String adminPassword;
-	private String adminGrantType = "password";
-	private String adminAccessToken;
-	private String adminTokenPath = "/realms/master/protocol/openid-connect/token";
-	private String clientsSettingsPath = "/admin/realms/app_realm/clients";
-	private String grantType = "client_credentials";
-	private String clientId = "keycloak-auth-client";
+	private String id;
+	private String host;
+	private String port;
+	private String grantType;
+	private String clientId;
 	private String clientSecret;
-	private String realmTokenUri = "/realms/app_realm/protocol/openid-connect/token";
+	private String oidcPath;
 
 	public String getHostPath(){
 		return "http://"+host+":"+port;
 	}
 
-	@Override
-	public String toString() {
-		return "KeycloakProperties{" +
-				   "host='" + host + '\'' +
-				   ", port='" + port + '\'' +
-				   ", adminUsername='" + adminUsername + '\'' +
-				   ", adminPassword='" + adminPassword + '\'' +
-				   ", adminGrantType='" + adminGrantType + '\'' +
-				   ", adminAccessToken='" + adminAccessToken + '\'' +
-				   ", adminTokenPath='" + adminTokenPath + '\'' +
-				   ", clientsSettingsPath='" + clientsSettingsPath + '\'' +
-				   ", clientGrantType='" + grantType + '\'' +
-				   ", clientId='" + clientId + '\'' +
-				   ", clientSecret='" + clientSecret + '\'' +
-				   ", realmTokenUri='" + realmTokenUri + '\'' +
-				   '}';
+	public String getRealmTokenUri() {
+		return getHostPath() + oidcPath + "/token";
 	}
 }

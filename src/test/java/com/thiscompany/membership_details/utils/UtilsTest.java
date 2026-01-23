@@ -12,7 +12,6 @@ import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
 class UtilsTest {
@@ -49,7 +48,7 @@ class UtilsTest {
 		try(MockedStatic<RequestContextHolder> mockedStatic = Mockito.mockStatic(RequestContextHolder.class)) {
 			mockedStatic.when(RequestContextHolder::getRequestAttributes).thenThrow(TokenNotSpecifiedException.class);
 
-			assertThrows(TokenNotSpecifiedException.class, () -> Utils.getTokenFromCurrentRequest());
+			assertThrows(TokenNotSpecifiedException.class, Utils::getTokenFromCurrentRequest);
 		}
 	}
 }

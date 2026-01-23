@@ -1,13 +1,14 @@
 package com.thiscompany.membership_details.exception;
 
 import lombok.Getter;
-import org.springframework.http.HttpStatus;
+
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Getter
 public class NotFoundException extends ApiCoreException {
 
 	public NotFoundException(String message, Object[] args) {
-		super(message, HttpStatus.NOT_FOUND, args);
+		super(message, NOT_FOUND, args);
 	}
 
 }

@@ -14,12 +14,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
-import java.util.List;
 
 @Component
 public class ServiceTokenPreFilter extends OncePerRequestFilter {
 
-    @Qualifier("handlerExceptionResolver")
     private final HandlerExceptionResolver exceptionResolver;
 
     public ServiceTokenPreFilter(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver exceptionResolver) {

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class ExternalApiResponseProcessor implements Processor {
+public class ExternalApiErrorProcessor implements Processor {
 
 	private final ObjectMapper objectMapper;
 
